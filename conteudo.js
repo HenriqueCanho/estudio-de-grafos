@@ -1,7 +1,11 @@
 /* Páginas contadas a partir da capa de cada PDF. */
 const aulas = [
+  aula01,
+  aula02,
+  aula03,
+  aula04,
   {
-    id: '05', titulo: 'Grafos hamiltonianos', cor: 'indigo', simbolo: '◇',
+    id: '05', prova: 'P2', titulo: 'Grafos hamiltonianos', cor: 'indigo', simbolo: '◇',
     resumo: 'Caminhos, ciclos, remoção de vértices e caixeiro viajante.',
     topicos: [
       {
@@ -50,7 +54,7 @@ const aulas = [
     ]
   },
   {
-    id: '06', titulo: 'Coloração de grafos', cor: 'violet', simbolo: '◐',
+    id: '06', prova: 'P2', titulo: 'Coloração de grafos', cor: 'violet', simbolo: '◐',
     resumo: 'Número cromático, heurísticas de coloração e planaridade.',
     topicos: [
       {
@@ -88,7 +92,7 @@ const aulas = [
     ]
   },
   {
-    id: '07', titulo: 'Algoritmo de Huffman', cor: 'orange', simbolo: '⑂',
+    id: '07', prova: 'P2', titulo: 'Algoritmo de Huffman', cor: 'orange', simbolo: '⑂',
     resumo: 'Códigos de prefixo, construção da árvore e compressão.',
     topicos: [
       {
@@ -116,7 +120,7 @@ const aulas = [
     ]
   },
   {
-    id: '08', titulo: 'Fluxo em redes', cor: 'teal', simbolo: '⇄',
+    id: '08', prova: 'P2', titulo: 'Fluxo em redes', cor: 'teal', simbolo: '⇄',
     resumo: 'Rede residual, Ford–Fulkerson e corte mínimo.',
     topicos: [
       {
@@ -144,7 +148,7 @@ const aulas = [
     ]
   },
   {
-    id: '12', titulo: 'Conjuntos, casamento e alocação', cor: 'slate', simbolo: '⊞',
+    id: '12', prova: 'P2', titulo: 'Conjuntos, casamento e alocação', cor: 'slate', simbolo: '⊞',
     resumo: 'Conjuntos independentes, cliques, dominantes e Método Húngaro.',
     topicos: [
       {

@@ -412,3 +412,10 @@ button.no-lab:hover, .no-lab.no-atual { box-shadow: 0 0 0 .22rem #a4aef080; }
   .numero-card h3 { font-size: .78rem; line-height: 1.2; }
   .numero-card .aula-icone { width: 1.52rem; height: 1.52rem; font-size: .95rem; }
 }
+
+.grupo-prova > h3 { margin: 0 0 .65rem; }
+.grupo-prova + .grupo-prova { margin-top: 1.5rem; }
+.atalhos a + p { margin-top: 1rem; }
+.material-malgrange { margin: 1.25rem 0; }
+.material-malgrange ul { padding-left: 1.25rem; margin: .5rem 0 0; }
+.material-malgrange li + li { margin-top: .35rem; }

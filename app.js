@@ -1,5 +1,6 @@
 const principal = document.querySelector('#principal');
 const todosTopicos = aulas.flatMap(aula => aula.topicos);
+const provas = [...new Set(aulas.map(aula => aula.prova))];
 const indiceAulas = new Map(aulas.map(aula => [aula.id, aula]));
 const chaveProgresso = 'estudio-de-grafos.v1';
 const tentativas = new Map();
@@ -46,6 +47,8 @@ const paginaPDF = (aula, pagina, lista = false) => 'fontes/' + (lista ? 'lista-'
 const arquivoPDF = (aula, pagina, texto, lista = false) =>
   '<a class="fonte-link" target="_blank" rel="noopener" href="' + paginaPDF(aula, pagina, lista) + '">' + html(texto) + ' <span aria-hidden="true">↗</span></a>';
 
+const linkColaP1 = '<a class="fonte-link" href="fontes/cola-autorizada-p1.pdf" target="_blank" rel="noopener">Cola autorizada da P1 (PDF) <span aria-hidden="true">↗</span></a>';
+
 function cabecalho(titulo, descricao) {
   return '<header class="cabecalho"><h1>' + html(titulo) + '</h1><p>' + html(descricao) + '</p></header>';
 }
@@ -58,7 +61,7 @@ function cartaoAula(aula) {
   const feitos = aula.topicos.filter(topico => progresso.topicos.includes(topico.id)).length;
   return `<a class="aula-card" href="${linkTeoria(aula.id, aula.topicos[0].id)}">
     <div class="aula-topo"><span aria-hidden="true" class="aula-icone ${aula.cor}">${aula.simbolo}</span>
-      <span class="aula-num">Aula ${aula.id}${aula.id === '12' ? ' · Extra' : ''}</span><span class="seta" aria-hidden="true">↗</span></div>
+      <span class="aula-num">${aula.prova} · Aula ${aula.id}${aula.id === '12' ? ' · Extra' : ''}</span><span class="seta" aria-hidden="true">↗</span></div>
     <h3>${html(aula.titulo)}</h3><p>${html(aula.resumo)}</p>
     <div class="aula-medidor">${medidor(feitos, aula.topicos.length, 'Tópicos de ' + aula.titulo)}<span>${feitos}/${aula.topicos.length}</span></div>
   </a>`;
@@ -70,15 +73,15 @@ function inicio() {
   const primeira = aulas.find(aula => aula.topicos.some(t => !progresso.topicos.includes(t.id)));
   const proximo = primeira?.topicos.find(t => !progresso.topicos.includes(t.id));
   const link = proximo ? linkTeoria(primeira.id, proximo.id) : '#teoria';
-  const acao = estudados === 0 ? 'Começar revisão' : proximo ? 'Continuar revisão' : 'Rever teoria';
+  const acao = proximo ? (estudados === 0 ? 'Começar a ' : 'Continuar a ') + primeira.prova : 'Rever teoria';
   const slidePendente = slidesHamilton.find(slide => !progresso.slides.includes(slide.id));
   return `<section class="hero" aria-labelledby="titulo-inicio">
     <div class="hero-texto">
       <p class="sobrelinha">Preparação para a prova</p>
       <h1 id="titulo-inicio">Sua revisão de grafos</h1>
       <p>Revise os slides do professor e resolva questões da lista, passo a passo.</p>
-      <div class="acoes"><a class="botao botao-branco" href="${linkSlideHamilton(slidePendente?.id)}">Slides 20 a 27</a>
-      <a class="botao hero-secundario" href="${link}">${acao} <span aria-hidden="true">→</span></a>
+      <div class="acoes"><a class="botao botao-branco" href="${link}">${acao} <span aria-hidden="true">→</span></a>
+      <a class="botao hero-secundario" href="${linkSlideHamilton(slidePendente?.id)}">P2 · Slides 20 a 27</a>
       <a class="botao hero-secundario" href="#pratica">Todas as listas</a></div>
     </div>
     <div class="grafo-hero" aria-hidden="true">
@@ -108,7 +111,9 @@ function inicio() {
     <div class="secao-topo"><h2 id="titulo-aulas">Aulas</h2>
       <div class="acoes"><a href="#videoaulas">Ver videoaulas <span aria-hidden="true">→</span></a>
       <a href="#teoria">Ver sumário <span aria-hidden="true">→</span></a></div></div>
-    <div class="aulas-grid">${aulas.map(cartaoAula).join('')}</div>
+    ${provas.map(prova => `<section class="grupo-prova"><div class="secao-topo"><h3>${prova}</h3>
+      ${prova === 'P1' ? linkColaP1 : ''}</div>
+      <div class="aulas-grid">${aulas.filter(aula => aula.prova === prova).map(cartaoAula).join('')}</div></section>`).join('')}
   </section>`;
 }
 
@@ -116,7 +121,7 @@ function sumario() {
   return cabecalho('Teoria', 'Escolha um tópico para ver o raciocínio, o diagrama e as contas passo a passo.') +
     '<div class="sumario">' + aulas.map(aula => `<section class="painel bloco-aula">
       <div class="bloco-titulo"><span class="aula-icone ${aula.cor}" aria-hidden="true">${aula.simbolo}</span>
-        <div><span class="aula-num">Aula ${aula.id}${aula.id === '12' ? ' · Extra' : ''}</span><h2>${html(aula.titulo)}</h2></div></div>
+        <div><span class="aula-num">${aula.prova} · Aula ${aula.id}${aula.id === '12' ? ' · Extra' : ''}</span><h2>${html(aula.titulo)}</h2></div></div>
       <ul class="lista-topicos">${aula.topicos.map(t => `<li><a href="${linkTeoria(aula.id, t.id)}"><span>${html(t.titulo)}</span>
         <span class="estado">${progresso.topicos.includes(t.id) ? '✓ Estudado' : '→'}</span></a></li>`).join('')}</ul>
       ${aula.id === '05' ? `<a class="botao primario acesso-trilha" href="${linkSlideHamilton()}">Revisar slides 20 a 27 →</a>` : ''}
@@ -151,13 +156,15 @@ function lerTopico(aula, topico) {
   const proximo = lista[lista.indexOf(topico) + 1];
   const laboratorio = catalogoLaboratorios.find(lab => lab.aula === aula.id);
   const video = videoaulas.find(item => item.aula === aula.id && item.topicos.includes(topico.id));
-  return `<div class="trilha"><a href="#teoria">Teoria</a><span>/</span><span>Aula ${aula.id}${aula.id === '12' ? ' · Extra' : ''}</span></div>
+  return `<div class="trilha"><a href="#teoria">Teoria</a><span>/</span><span>${aula.prova} · Aula ${aula.id}${aula.id === '12' ? ' · Extra' : ''}</span></div>
   ${cabecalho(topico.titulo, aula.titulo)}
   <div class="leitura-grid">
     <article class="painel leitura">
       <h2>Como raciocinar</h2>
       <ol class="raciocinio">${topico.pontos.map(ponto => '<li>' + html(ponto) + '</li>').join('')}</ol>
       ${mostrarExemplo(aula, topico)}
+      ${topico.id === 'malgrange' ? materialMalgrange() : ''}
+      ${topico.id === 'floyd-warshall' ? `<a class="fonte-link acesso-trilha" href="${linkListaOficial(aula.id, 8)}">Praticar Floyd–Warshall nos três grafos →</a>` : ''}
       <h2>Slide original</h2>
       <figure>
         <img class="slide" src="figuras/${topico.figura}.webp" alt="${html(topico.alt)}">
@@ -177,7 +184,7 @@ function lerTopico(aula, topico) {
       ${aula.id === '05' ? `<a class="fonte-link" href="${linkSlideHamilton()}">Revisar slides 20 a 27 →</a>` : ''}
       ${video ? `<a class="fonte-link" href="${linkVideoaula(video.id)}">Assistir à videoaula →</a>` : ''}
       ${Object.hasOwn(listasOficiais, aula.id) ? `<a class="fonte-link" href="${linkListaOficial(aula.id)}">Ver todos os exercícios da aula →</a>` : ''}
-      <a class="fonte-link" href="${linkLaboratorio(laboratorio.id)}">Abrir laboratório da aula →</a>
+      ${laboratorio ? `<a class="fonte-link" href="${linkLaboratorio(laboratorio.id)}">Abrir laboratório da aula →</a>` : ''}
     </div></aside>
   </div>`;
 }
@@ -237,11 +244,14 @@ function praticar(exercicio) {
 }
 
 function material() {
-  return cabecalho('Material da disciplina', 'Consulte os slides e as listas originais.') +
-    '<div class="sumario">' + aulas.map(aula => `<section class="painel bloco-aula">
+  return cabecalho('Material da disciplina', 'Consulte os slides, as listas e o material de prova.') +
+    `<div class="sumario"><section class="painel bloco-aula"><h2>Consulta na P1</h2>
+      <p>Resumo de algoritmos do professor · 3 páginas</p>${linkColaP1}</section>` + aulas.map(aula => `<section class="painel bloco-aula">
       <div class="bloco-titulo"><span class="aula-icone ${aula.cor}" aria-hidden="true">${aula.simbolo}</span>
-      <div><span class="aula-num">Aula ${aula.id}${aula.id === '12' ? ' · Extra' : ''}</span><h2>${html(aula.titulo)}</h2></div></div>
+      <div><span class="aula-num">${aula.prova} · Aula ${aula.id}${aula.id === '12' ? ' · Extra' : ''}</span><h2>${html(aula.titulo)}</h2></div></div>
       ${arquivoPDF(aula.id, null, 'Slides da aula')}${aula.id === '12' ? '<p class="legenda">Os exercícios do material extra estão nos slides.</p>' : `<a class="fonte-link" href="${linkListaOficial(aula.id)}">Lista no site →</a>${arquivoPDF(aula.id, null, 'PDF da lista', true)}`}
+      ${aula.id === '01' ? materialMalgrange() : ''}
+      ${aula.id === '02' ? arquivoPDF('02-floyd', null, 'Lista complementar de Floyd–Warshall', true) : ''}
       </section>`).join('') + '</div>';
 }
 
@@ -264,8 +274,9 @@ function mostrarPagina() {
     if (link.dataset.nav === pagina) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  document.querySelector('#atalhos').innerHTML = '<p>Aulas</p>' + aulas.map(item => `<a href="${linkTeoria(item.id, item.topicos[0].id)}">
-    <span class="atalho-num ${item.cor}">${item.id}</span><span>${html(item.titulo)}</span></a>`).join('');
+  document.querySelector('#atalhos').innerHTML = provas.map(prova => `<p>${prova}</p>` +
+    aulas.filter(item => item.prova === prova).map(item => `<a href="${linkTeoria(item.id, item.topicos[0].id)}">
+    <span class="atalho-num ${item.cor}">${item.id}</span><span>${html(item.titulo)}</span></a>`).join('')).join('');
   principal.innerHTML = paginas[pagina]();
   montarPlayerVideoaula();
 }

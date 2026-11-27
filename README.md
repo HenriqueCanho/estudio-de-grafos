@@ -1,6 +1,6 @@
 # Estúdio de Grafos
 
-Webapp para revisar Teoria dos Grafos. Ele reúne as aulas 05, 06, 07, 08 e 12, as 44 questões das quatro listas oficiais, cinco atividades guiadas e 12 videoaulas narradas. Os PDFs originais e os recortes das figuras acompanham o projeto.
+Webapp para revisar Teoria dos Grafos. A revisão começa pela Aula 01 da P1, com conceitos básicos e exercícios de Malgrange. A Aula 02 cobre buscas e caminhos mínimos, com uma lista complementar de Floyd–Warshall. A Aula 03 trata de árvores geradoras mínimas, cortes, Prim e Kruskal. A Aula 04 fecha a P1 com grafos eulerianos, Hierholzer e o problema do carteiro chinês. A P2 reúne as aulas 05, 06, 07, 08 e 12. O app contém as 86 atividades das nove listas de estudo, cinco atividades guiadas e 12 videoaulas narradas. Os PDFs originais e os recortes das figuras acompanham o projeto.
 
 ## Abrir
 
@@ -19,9 +19,9 @@ Os tópicos estudados, os slides e questões revisados, os rascunhos das listas,
 ## Estrutura
 
 - `index.html` e `estilos.css` definem a navegação e a interface responsiva.
-- `conteudo.js` guarda o sumário, os enunciados, as figuras e as referências por página.
+- `aula-01.js` a `aula-04.js` contêm os tópicos da P1. `conteudo.js` guarda o sumário, os enunciados, as figuras e as referências por página.
 - `revisao.js` reúne os tópicos complementares e remete às páginas que fundamentam cada exemplo.
-- `questoes-05.js` a `questoes-08.js` descrevem as questões numeradas, suas pistas, recortes, checagens e observações de leitura. `pratica-oficial.js` exibe as listas e mantém os rascunhos.
+- `questoes-01.js` a `questoes-08.js` descrevem as questões numeradas, suas pistas, recortes, checagens e observações de leitura. `pratica-oficial.js` exibe as listas e mantém os rascunhos.
 - `exemplos.js` guarda os cálculos comentados e as referências dos exemplos resolvidos. Os diagramas de `figuras/diagramas/` podem ser recriados com `python3 scripts/gerar_diagramas.py` usando Pillow.
 - `trilha-hamilton.js` reúne as oito páginas originais da Aula 05, de 20 a 27, com revisão individual e perguntas.
 - `laboratorios.js` permite experimentar ciclos, coloração, Huffman, fluxo residual e o Método Húngaro com dados dos slides.

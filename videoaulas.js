@@ -53,7 +53,7 @@ function catalogoDeVideoaulas() {
       <p><strong>${assistidas} de ${videoaulas.length}</strong> videoaulas assistidas</p>
       ${medidor(assistidas, videoaulas.length, 'Videoaulas assistidas')}
     </section>
-    ${aulas.map(aula => `<section class="secao grupo-videoaula" aria-labelledby="videos-aula-${aula.id}">
+    ${aulas.filter(aula => videoaulas.some(video => video.aula === aula.id)).map(aula => `<section class="secao grupo-videoaula" aria-labelledby="videos-aula-${aula.id}">
       <div class="secao-topo">
         <div class="bloco-titulo"><span class="aula-icone ${aula.cor}" aria-hidden="true">${aula.simbolo}</span>
         <div><span class="aula-num">Aula ${aula.id}${aula.id === '12' ? ' · Extra' : ''}</span>
