@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:14.329
+Uma trilha euleriana percorre cada aresta exatamente uma vez. Um circuito euleriano também retorna ao ponto de partida. Antes de contar graus, confirme que todas as arestas estejam na mesma componente.
+
+00:00:14.329 --> 00:00:34.750
+Se todos os graus forem pares, existe circuito euleriano. Se houver exatamente dois vértices de grau ímpar, existe uma trilha aberta entre eles. Com mais de dois ímpares, não existe trilha que use cada aresta uma vez. Nas sete pontes de Königsberg, há quatro vértices ímpares.
+
+00:00:34.750 --> 00:00:52.710
+Para construir um circuito, siga arestas ainda não usadas até retornar ao início. Se sobrarem arestas, procure um vértice do circuito que ainda tenha saída livre. Forme outro circuito e encaixe-o no primeiro. Repita até percorrer todas as arestas.
+
+00:00:52.710 --> 00:01:11.946
+O carteiro precisa cobrir todas as ruas e voltar, minimizando o custo total. Se houver graus ímpares, comparamos maneiras de emparelhá-los por caminhos de menor custo e repetimos os trechos escolhidos. O grafo aumentado fica com graus pares e podemos construir um circuito.
+

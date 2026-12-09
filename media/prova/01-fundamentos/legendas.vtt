@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:22.435
+Começamos traduzindo o problema em um grafo. Vértices representam objetos, e arestas representam relações entre eles. Se uma relação tem direção, desenhamos uma seta. No slide, observe o laço em V três e as duas arestas paralelas entre V dois e V cinco. Cada aresta é contada separadamente.
+
+00:00:22.435 --> 00:00:42.039
+A ordem é o número de vértices. O grau conta as pontas de aresta ligadas a um vértice. Um laço contribui com duas pontas. Ao somar os graus em um grafo não orientado, cada aresta é contada duas vezes. Por isso, a soma dos graus é igual ao dobro do número de arestas.
+
+00:00:42.039 --> 00:01:01.182
+Na matriz de adjacência, cada linha e coluna corresponde a um vértice. Em um grafo simples, colocamos um quando há ligação e zero quando não há. No caso não orientado, a matriz é simétrica. Em um grafo orientado, a linha indica a origem e a coluna indica o destino.
+
+00:01:01.182 --> 00:01:21.432
+Distância é o comprimento de um caminho mais curto entre dois vértices. O índice de Wiener soma as distâncias dos pares de vértices. No grafo não orientado e conexo deste slide, a soma das linhas conta cada par duas vezes. Dividindo vinte e oito por dois, obtemos quatorze.
+

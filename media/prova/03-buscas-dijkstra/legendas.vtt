@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:17.650
+A busca em largura usa uma fila. Comece pela origem e acrescente os vizinhos ainda não descobertos. Em seguida, retire o primeiro da fila e continue. Ela encontra a menor quantidade de arestas desde a origem quando todas as ligações têm o mesmo custo.
+
+00:00:17.650 --> 00:00:35.009
+A busca em profundidade explora um ramo antes de retornar para buscar alternativas. Uma pilha ou a recursão guarda o caminho de volta. A ordem dos vizinhos influencia a sequência. A primeira rota encontrada não é necessariamente a mais curta.
+
+00:00:35.009 --> 00:00:55.466
+Para pesos não negativos, Dijkstra encontra os menores custos a partir de uma origem. Comece com zero na origem e infinito nos demais. Feche o vértice aberto de menor custo e teste suas saídas. Atualize o custo de um vizinho sempre que a nova soma for menor e registre seu predecessor.
+
+00:00:55.466 --> 00:01:14.286
+Na prova, das docas para separação são cinquenta segundos, depois quarenta até qualidade, vinte até embalagem e quarenta até expedição. A soma é cento e cinquenta segundos. Dijkstra compara também as outras rotas e mantém os menores custos acumulados.
+

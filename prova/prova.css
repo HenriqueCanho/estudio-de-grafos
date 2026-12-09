@@ -20,3 +20,12 @@
 .feedback-erro{background:#fff4e1;color:#784c13}
 .dica-guiado{margin-top:15px;font-size:.9rem}
 .conclusao-guiado{padding:16px;background:#eef7f1;border-radius:9px;color:#17563e}
+
+.videos-p1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.video-p1{border:1px solid #dce8e0;border-radius:12px;overflow:hidden;background:#f7faf8}
+.video-p1-cabecalho{padding:16px 18px}
+.video-p1-cabecalho span{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#187960;font-weight:700}
+.video-p1-cabecalho h3{margin:4px 0;font-size:1.05rem}
+.video-p1-cabecalho p{font-size:.87rem;color:#526b5d;line-height:1.45;margin:6px 0 0}
+.video-p1 video{width:100%;aspect-ratio:16/9;display:block;background:#102e2a}
+@media(max-width:760px){.videos-p1{grid-template-columns:1fr}}

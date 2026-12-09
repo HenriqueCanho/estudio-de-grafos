@@ -1,0 +1,11 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:17.483
+Floyd Warshall calcula os menores custos entre todos os pares de vértices. Começamos com uma matriz de custos diretos. A diagonal recebe zero e uma ligação ausente recebe infinito. Para cada rodada, escolhemos um vértice intermediário.
+
+00:00:17.483 --> 00:00:36.497
+Para cada origem e destino, compare o custo atual com a soma do custo até o intermediário e do intermediário até o destino. Mantenha o menor. O slide mostra que ir de V um até V três por V dois custa cinco mais três, total oito, e melhora a posição que antes era infinito.
+
+00:00:36.497 --> 00:00:55.106
+Imagine que a ligação direta de um para dois custe oito. Se a rota por três custa cinco mais dois, atualize a matriz para sete. Prossiga até testar todos os intermediários. Para recuperar as rotas, registre também o próximo vértice ou os predecessores.
+

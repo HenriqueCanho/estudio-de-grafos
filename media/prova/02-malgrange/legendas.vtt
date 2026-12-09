@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:14.257
+Em um grafo direcionado, alcançar um vértice não significa que seja possível retornar. Uma componente fortemente conexa é um grupo máximo em que cada vértice alcança todos os outros seguindo as setas.
+
+00:00:14.257 --> 00:00:31.219
+O algoritmo de Malgrange começa por um vértice escolhido. O fecho direto contém o próprio vértice e todos os que ele alcança. O fecho inverso contém os vértices que conseguem chegar a ele. Você pode encontrá-los seguindo as setas ao contrário.
+
+00:00:31.219 --> 00:00:48.764
+A interseção dos dois fechos contém quem vai até a origem e também consegue voltar. Essa interseção forma uma componente fortemente conexa. Retire a componente e repita o processo com os vértices restantes, até que todos tenham sido classificados.
+
+00:00:48.764 --> 00:01:06.817
+Na questão das companhias, a primeira componente reúne T um, T dois, T quatro e T cinco. T três e T seis formam outra. T sete alcança o primeiro grupo, mas não recebe um caminho de volta. Logo, T sete fica sozinho em sua componente.
+

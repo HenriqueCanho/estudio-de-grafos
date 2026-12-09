@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:18.148
+Uma árvore geradora conecta todos os vértices de um grafo não orientado e conexo, sem formar ciclos. Para n vértices, há n menos um arestas. A árvore geradora mínima é a que tem a menor soma de pesos. O objetivo é conectar toda a rede.
+
+00:00:18.148 --> 00:00:39.116
+Em Kruskal, ordene todas as arestas por peso crescente. Comece com cada vértice em sua própria componente. Aceite uma aresta se ela unir componentes diferentes. Se as duas pontas já estiverem conectadas, descarte a aresta, pois ela fecharia um ciclo. Pare com n menos um arestas.
+
+00:00:39.116 --> 00:00:56.263
+Em Prim, escolha um vértice de partida e mantenha uma única árvore. Em cada passo, compare todas as arestas que saem da árvore para um vértice ainda de fora e escolha uma de menor peso. No exemplo do parque, a soma final é quatorze milhas.
+
+00:00:56.263 --> 00:01:16.116
+Na questão das ilhas, Kruskal aceita H L e M J, ambas de peso um, e H K, de peso dois. K L é descartada porque fecharia um ciclo. Aceite H I de peso quatro, descarte L I de peso cinco e aceite I M de peso seis. O custo total é quatorze.
+
